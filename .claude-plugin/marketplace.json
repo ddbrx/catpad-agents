@@ -1,0 +1,11 @@
+{
+  "name": "catpad",
+  "owner": { "name": "catpad", "url": "https://getcatpad.com" },
+  "plugins": [
+    {
+      "name": "catpad",
+      "source": "./claude-code",
+      "description": "Your catpad cat peeks out of the notch when Claude is done or needs you."
+    }
+  ]
+}

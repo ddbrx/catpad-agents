@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "open -g 'catpad://agent?event=done&from=claude' 2>/dev/null || true" }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          { "type": "command", "command": "open -g 'catpad://agent?event=needs-input&from=claude' 2>/dev/null || true" }
+        ]
+      }
+    ]
+  }
+}
