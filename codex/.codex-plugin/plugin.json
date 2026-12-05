@@ -1,11 +1,18 @@
 {
   "name": "catpad",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "catpad's paw by the notch counts Codex's finished turns and pulses when it needs you. Needs catpad 1.3.0 or later (getcatpad.com).",
-  "author": { "name": "catpad", "url": "https://getcatpad.com" },
+  "author": {
+    "name": "catpad",
+    "url": "https://getcatpad.com"
+  },
   "homepage": "https://getcatpad.com",
   "repository": "https://github.com/ddbrx/catpad-agents",
-  "keywords": ["notch", "notifications", "macos"],
+  "keywords": [
+    "notch",
+    "notifications",
+    "macos"
+  ],
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "catpad",
@@ -16,6 +23,9 @@
     "capabilities": [],
     "websiteURL": "https://getcatpad.com",
     "privacyPolicyURL": "https://getcatpad.com/privacy",
-    "termsOfServiceURL": "https://getcatpad.com/terms"
+    "termsOfServiceURL": "https://getcatpad.com/terms",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "brandColor": "#DFB884"
   }
 }
