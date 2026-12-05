@@ -34,7 +34,19 @@ By hand instead, in `~/.claude/settings.json` (one session at a time: the pulse 
 
 ## Codex
 
-In `~/.codex/config.toml` (Codex runs `notify` when a turn finishes; `sh -c` drops the JSON it appends):
+As a plugin:
+
+```
+codex plugin marketplace add ddbrx/catpad-agents
+codex plugin add catpad@catpad
+```
+
+Then open `/hooks` in Codex once and trust catpad's hooks. Codex skips a plugin's hooks until you do, and again
+after they change. The plugin runs the same script as Claude Code's (`codex/hooks/catpad.sh`) on Stop,
+PermissionRequest, and after tools and prompts.
+
+By hand instead, in `~/.codex/config.toml` (finished turns only, no pulse; `notify` holds one command, so this
+replaces any you have, and `sh -c` drops the JSON Codex appends):
 
 ```toml
 notify = ["sh", "-c", "open -g 'catpad://agent?event=done&from=codex' 2>/dev/null || true"]

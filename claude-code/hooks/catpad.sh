@@ -1,8 +1,10 @@
 #!/bin/sh
-# catpad for Claude Code: tells the cat by the notch how this session is doing.
-# $1: done (Claude finished its turn), needs-input (a permission prompt is up), or resumed (the user answered it).
+# catpad for coding agents: tells the cat by the notch how this session is doing.
+# $1: done (the agent finished its turn), needs-input (a permission prompt is up), or resumed (the user answered it).
+# $2: the agent, for the line under the cat (claude, codex).
 # The hook's JSON on stdin carries the session, so one session answering doesn't quiet another that still waits.
 event="$1"
+from="${2:-claude}"
 dir="${TMPDIR:-/tmp}"
 
 # Runs after every tool call: leave at once unless some session is waiting.
@@ -21,5 +23,5 @@ case "$event" in
   *) exit 0 ;;
 esac
 
-open -g "catpad://agent?event=$event&from=claude&session=$session" 2>/dev/null
+open -g "catpad://agent?event=$event&from=$from&session=$session" 2>/dev/null
 exit 0
