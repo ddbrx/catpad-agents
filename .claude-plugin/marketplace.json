@@ -5,13 +5,13 @@
     "url": "https://getcatpad.com"
   },
   "metadata": {
-    "description": "catpad's cat for coding agents: the paw by the MacBook notch counts your agent's pings, done or needs you."
+    "description": "catpad's cat for coding agents: the paw by the MacBook notch counts your agent's finished turns and pulses when it needs you."
   },
   "plugins": [
     {
       "name": "catpad",
       "source": "./claude-code",
-      "description": "catpad's paw by the notch counts Claude's pings: amber when done, coral when it needs you."
+      "description": "catpad's paw by the notch counts Claude's finished turns and pulses when it needs you."
     }
   ]
 }

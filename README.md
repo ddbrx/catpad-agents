@@ -1,8 +1,8 @@
 # catpad for coding agents
 
-Your agent's pings wait by the notch: the paw fills and a count joins it, one per ping. It's amber when the agent
-is done, and coral and pulsing when it's waiting on a permission prompt. Hover over the notch and the cat opens with
-the last one ("Claude is done"). Needs catpad 1.3.0 or later. Older versions show an "adoption link isn't valid"
+Your agent's pings wait by the notch: the paw fills and counts the turns your agent finished, and it pulses while
+the agent waits on a permission prompt. Hover over the notch and the cat opens with the last one ("Claude is done").
+Needs catpad 1.3.0 or later. Older versions show an "adoption link isn't valid"
 alert for these links, so update first.
 
 It's one link, `catpad://agent?event=done|needs-input&from=claude|codex|cursor|gemini|grok`, opened with
