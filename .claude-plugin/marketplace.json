@@ -1,6 +1,12 @@
 {
   "name": "catpad",
-  "owner": { "name": "catpad", "url": "https://getcatpad.com" },
+  "owner": {
+    "name": "catpad",
+    "url": "https://getcatpad.com"
+  },
+  "metadata": {
+    "description": "catpad's cat for coding agents: it peeks out of the MacBook notch when your agent is done or needs you."
+  },
   "plugins": [
     {
       "name": "catpad",

@@ -2,5 +2,9 @@
   "name": "catpad",
   "version": "1.0.0",
   "description": "Your catpad cat peeks out of the notch when Claude is done or needs you. Needs catpad 1.3.0 or later (getcatpad.com).",
-  "homepage": "https://getcatpad.com"
+  "homepage": "https://getcatpad.com",
+  "author": {
+    "name": "catpad",
+    "url": "https://getcatpad.com"
+  }
 }
