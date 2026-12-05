@@ -1,19 +1,22 @@
 {
   "hooks": {
     "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "open -g 'catpad://agent?event=done&from=claude' 2>/dev/null || true" }
-        ]
-      }
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" done" }] }
     ],
     "Notification": [
       {
         "matcher": "permission_prompt",
-        "hooks": [
-          { "type": "command", "command": "open -g 'catpad://agent?event=needs-input&from=claude' 2>/dev/null || true" }
-        ]
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" needs-input" }]
       }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" resumed" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" resumed" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" resumed" }] }
     ]
   }
 }
