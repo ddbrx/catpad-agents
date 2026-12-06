@@ -10,10 +10,10 @@
       { "hooks": [{ "type": "command", "command": "\"${PLUGIN_ROOT}/hooks/catpad.sh\" resumed codex" }] }
     ],
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "\"${PLUGIN_ROOT}/hooks/catpad.sh\" resumed codex" }] }
+      { "hooks": [{ "type": "command", "command": "\"${PLUGIN_ROOT}/hooks/catpad.sh\" working codex" }] }
     ],
     "SessionEnd": [
-      { "hooks": [{ "type": "command", "command": "\"${PLUGIN_ROOT}/hooks/catpad.sh\" resumed codex" }] }
+      { "hooks": [{ "type": "command", "command": "\"${PLUGIN_ROOT}/hooks/catpad.sh\" ended codex" }] }
     ]
   }
 }

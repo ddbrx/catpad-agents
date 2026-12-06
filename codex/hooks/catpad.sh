@@ -1,6 +1,7 @@
 #!/bin/sh
 # catpad for coding agents: tells the cat by the notch how this session is doing.
-# $1: done (the agent finished its turn), needs-input (a permission prompt is up), or resumed (the user answered it).
+# $1: working (a prompt was sent, a turn starts), done (the agent finished its turn), needs-input (a permission
+#     prompt is up), resumed (the user answered it), or ended (the session closed).
 # $2: the agent, for the line under the cat (claude, codex).
 # The hook's JSON on stdin carries the session, so one session answering doesn't quiet another that still waits.
 event="$1"
@@ -19,9 +20,16 @@ mark="$dir/catpad-waiting-$session"
 case "$event" in
   needs-input) : > "$mark" ;;
   resumed) [ -e "$mark" ] || exit 0; rm -f "$mark" ;;
-  done) rm -f "$mark" ;;
+  working|done|ended) rm -f "$mark" ;;
   *) exit 0 ;;
 esac
 
-open -g "catpad://agent?event=$event&from=$from&session=$session" 2>/dev/null
+# Only a running catpad hears it: one the user quit stays quit (open would launch it). And that very one, by its
+# path: with several copies on the Mac (an Xcode build beside the app), the link alone may go to another.
+# The newest, if two run.
+pid=$(pgrep -nx catpad) || exit 0
+app=$(ps -o comm= -p "$pid")
+app="${app%/Contents/MacOS/*}"
+[ -d "$app" ] || exit 0
+open -g -a "$app" "catpad://agent?event=$event&from=$from&session=$session" 2>/dev/null
 exit 0
