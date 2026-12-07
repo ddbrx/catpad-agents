@@ -25,7 +25,7 @@ running catpad (`pgrep -xq catpad`): quit catpad and your agents leave it alone,
 
 ## Claude Code
 
-In a terminal (catpad's Settings → agents copies this line for you):
+catpad 1.3.5 or later installs it from Settings → agents, in one click. Or in a terminal:
 
 ```
 claude plugin marketplace add ddbrx/catpad-agents; claude plugin install catpad@catpad
@@ -53,7 +53,7 @@ By hand instead, in `~/.claude/settings.json` (one session at a time: the pulse 
 
 ## Codex
 
-In a terminal (catpad's Settings → agents copies this line for you):
+catpad 1.3.5 or later installs it from Settings → agents, in one click. Or in a terminal:
 
 ```
 codex plugin marketplace add ddbrx/catpad-agents && codex plugin add catpad@catpad
