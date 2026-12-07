@@ -3,9 +3,11 @@
 # $1: working (a prompt was sent, a turn starts), done (the agent finished its turn), needs-input (a permission
 #     prompt is up), resumed (the user answered it), or ended (the session closed).
 # $2: the agent, for the line under the cat (claude, codex).
-# The hook's JSON on stdin carries the session, so one session answering doesn't quiet another that still waits.
+# The hook's JSON on stdin carries the session, so one session answering doesn't quiet another that still waits,
+# and the folder the agent works in: its git repository's name is the project, for catpad's stats by project. The
+# name stays on the Mac: catpad keeps it in its own stats, and Settings → agents → "count projects" turns it off.
 # This plugin's version, so catpad's Settings can show it is installed and whether it is current.
-version=1.2.0
+version=1.3.0
 event="$1"
 from="${2:-claude}"
 dir="${TMPDIR:-/tmp}"
@@ -16,7 +18,9 @@ if [ "$event" = resumed ]; then
   [ -e "$1" ] || exit 0
 fi
 
-session=$(plutil -extract session_id raw -o - - 2>/dev/null | tr -cd 'A-Za-z0-9-')
+input=$(cat)
+field() { printf '%s' "$input" | plutil -extract "$1" raw -o - - 2>/dev/null; }
+session=$(field session_id | tr -cd 'A-Za-z0-9-')
 mark="$dir/catpad-waiting-$session"
 
 case "$event" in
@@ -33,5 +37,23 @@ pid=$(pgrep -nx catpad) || exit 0
 app=$(ps -o comm= -p "$pid")
 app="${app%/Contents/MacOS/*}"
 [ -d "$app" ] || exit 0
-open -g -a "$app" "catpad://agent?event=$event&from=$from&session=$session&v=$version" 2>/dev/null
+
+# The project, for a turn's start and end: the repository's folder name (the main one's, from a worktree), else the
+# folder's own. git only when the command line tools are in, or macOS would offer to install them on every call.
+project=
+if [ "$event" = working ] || [ "$event" = done ]; then
+  cwd=$(field cwd)
+  if [ -d "$cwd" ]; then
+    root=
+    if xcode-select -p >/dev/null 2>&1; then
+      common=$(git -C "$cwd" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) &&
+        case "$common" in */.git) root="${common%/.git}" ;; *) root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) ;; esac
+    fi
+    name=$(basename "${root:-$cwd}")
+    # Every byte as %XX: any folder name makes a valid link.
+    [ "$name" = / ] || project="&project=$(printf '%s' "$name" | od -An -tx1 -v | tr -d ' \n' | sed 's/../%&/g')"
+  fi
+fi
+
+open -g -a "$app" "catpad://agent?event=$event&from=$from&session=$session&v=$version$project" 2>/dev/null
 exit 0

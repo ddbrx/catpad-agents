@@ -13,7 +13,13 @@ isn't valid" alert for these links, so update first.
 Each call carries the plugin's version (`v=`, from 1.2.0), so catpad's Settings → agents shows which plugins it
 has heard from, their version and when, and offers the update line when one is behind.
 
-It's one link, `catpad://agent?event=working|done|needs-input|resumed|ended&session=…&from=claude|codex|cursor|gemini|grok`,
+From 1.3.0 a turn's start and end also carry the project (`project=`): the name of the git repository the agent
+works in (the main one's, from a worktree), or of its folder outside one. catpad's stats can then show your turns
+and sessions by project, and the line under the cat says where ("Claude is done in catpad"). Only the folder's name
+is sent, and only to catpad: it stays on your Mac, and Settings → agents → "count projects" turns it off and clears
+the names. Needs catpad 1.3.4 or later; older versions ignore it.
+
+It's one link, `catpad://agent?event=working|done|needs-input|resumed|ended&session=…&from=claude|codex|cursor|gemini|grok&project=…`,
 opened with `open -g` so the terminal keeps focus. There's no listener and nothing to keep running. It goes only to a
 running catpad (`pgrep -xq catpad`): quit catpad and your agents leave it alone, rather than opening it again.
 
