@@ -7,6 +7,14 @@
       {
         "matcher": "permission_prompt",
         "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" needs-input" }]
+      },
+      {
+        "matcher": "quota_auto_resume_fired",
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" reopened" }]
+      },
+      {
+        "matcher": "quota_auto_resume_stale",
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" reopened-waits" }]
       }
     ],
     "PostToolUse": [
@@ -17,6 +25,12 @@
     ],
     "SessionEnd": [
       { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" ended" }] }
+    ],
+    "StopFailure": [
+      {
+        "matcher": "rate_limit",
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/catpad.sh\" limit" }]
+      }
     ]
   }
 }

@@ -7,7 +7,7 @@
 # and the folder the agent works in: its git repository's name is the project, for catpad's stats by project. The
 # name stays on the Mac: catpad keeps it in its own stats, and Settings → agents → "count projects" turns it off.
 # This plugin's version, so catpad's Settings can show it is installed and whether it is current.
-version=1.3.0
+version=1.4.0
 event="$1"
 from="${2:-claude}"
 dir="${TMPDIR:-/tmp}"

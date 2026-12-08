@@ -19,7 +19,14 @@ and sessions by project, and the line under the cat says where ("Claude is done 
 is sent, and only to catpad: it stays on your Mac, and Settings → agents → "count projects" turns it off and clears
 the names. Needs catpad 1.3.4 or later; older versions ignore it.
 
-It's one link, `catpad://agent?event=working|done|needs-input|resumed|ended&session=…&from=claude|codex|cursor|gemini|grok&project=…`,
+From 1.4.0 the cat also watches Claude Code's usage limit. When a turn stops on the limit (`limit`, from the
+StopFailure hook), the session waits by the paw. When the window opens again and Claude carries on by itself
+(`reopened`, from its `quota_auto_resume_fired` notification), the paw turns green and shakes every few seconds until
+you visit the notch. If the reset came while the Mac slept and Claude waits for Enter (`quota_auto_resume_stale`),
+it pulses as well. Needs Claude Code 2.1.234 or later, with auto-continue at usage limits on, and catpad 1.3.7 or
+later; older versions ignore these events.
+
+It's one link, `catpad://agent?event=working|done|needs-input|resumed|ended|limit|reopened&session=…&from=claude|codex|cursor|gemini|grok&project=…`,
 opened with `open -g` so the terminal keeps focus. There's no listener and nothing to keep running. It goes only to a
 running catpad (`pgrep -xq catpad`): quit catpad and your agents leave it alone, rather than opening it again.
 
@@ -39,7 +46,8 @@ Or inside Claude Code:
 ```
 
 The plugin runs `claude-code/hooks/catpad.sh` when you send a prompt (working), on Stop (done), on permission
-prompts (needs-input), after tools (resumed, to know when you answered) and at SessionEnd (ended). It reads the session from the
+prompts (needs-input), after tools (resumed, to know when you answered), at SessionEnd (ended), when a turn stops on
+the usage limit (limit) and when the limit resets (reopened). It reads the session from the
 hook's input with `plutil`, which every Mac has, and keeps a marker file in `$TMPDIR` while a session waits. After a tool call it does nothing unless a session is waiting.
 
 By hand instead, in `~/.claude/settings.json` (one session at a time: the pulse stops when Claude finishes):

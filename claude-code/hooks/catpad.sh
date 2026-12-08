@@ -1,13 +1,15 @@
 #!/bin/sh
 # catpad for coding agents: tells the cat by the notch how this session is doing.
 # $1: working (a prompt was sent, a turn starts), done (the agent finished its turn), needs-input (a permission
-#     prompt is up), resumed (the user answered it), or ended (the session closed).
+#     prompt is up), resumed (the user answered it), ended (the session closed), limit (the turn stopped on a usage
+#     limit), reopened (the limit reset and Claude carries on) or reopened-waits (it reset while the Mac slept, and
+#     Claude waits for Enter).
 # $2: the agent, for the line under the cat (claude, codex).
 # The hook's JSON on stdin carries the session, so one session answering doesn't quiet another that still waits,
 # and the folder the agent works in: its git repository's name is the project, for catpad's stats by project. The
 # name stays on the Mac: catpad keeps it in its own stats, and Settings → agents → "count projects" turns it off.
 # This plugin's version, so catpad's Settings can show it is installed and whether it is current.
-version=1.3.0
+version=1.4.0
 event="$1"
 from="${2:-claude}"
 dir="${TMPDIR:-/tmp}"
@@ -26,7 +28,7 @@ mark="$dir/catpad-waiting-$session"
 case "$event" in
   needs-input) : > "$mark" ;;
   resumed) [ -e "$mark" ] || exit 0; rm -f "$mark" ;;
-  working|done|ended) rm -f "$mark" ;;
+  working|done|ended|limit|reopened|reopened-waits) rm -f "$mark" ;;
   *) exit 0 ;;
 esac
 
@@ -54,6 +56,9 @@ if [ "$event" = working ] || [ "$event" = done ]; then
     [ "$name" = / ] || project="&project=$(printf '%s' "$name" | od -An -tx1 -v | tr -d ' \n' | sed 's/../%&/g')"
   fi
 fi
+
+# The reset while the Mac slept: the window is open, and Claude waits for the user.
+[ "$event" = reopened-waits ] && event="reopened&waits=1"
 
 open -g -a "$app" "catpad://agent?event=$event&from=$from&session=$session&v=$version$project" 2>/dev/null
 exit 0

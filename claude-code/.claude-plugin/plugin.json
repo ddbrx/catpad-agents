@@ -1,7 +1,7 @@
 {
   "name": "catpad",
-  "version": "1.3.0",
-  "description": "catpad's paw by the notch counts Claude's finished turns and pulses when it needs you. Needs catpad 1.3.0 or later (getcatpad.com).",
+  "version": "1.4.0",
+  "description": "catpad's paw by the notch counts Claude's finished turns pulses when it needs you, and turns green when your usage window is open again. Needs catpad 1.3.0 or later (getcatpad.com).",
   "homepage": "https://getcatpad.com",
   "author": {
     "name": "catpad",
