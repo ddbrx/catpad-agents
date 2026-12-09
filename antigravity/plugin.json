@@ -1,0 +1,12 @@
+{
+  "name": "catpad",
+  "version": "1.4.0",
+  "description": "catpad's paw by the notch counts Antigravity's active and finished turns. Needs catpad 1.3.0 or later (getcatpad.com).",
+  "author": {
+    "name": "catpad",
+    "url": "https://getcatpad.com"
+  },
+  "homepage": "https://getcatpad.com",
+  "repository": "https://github.com/ddbrx/catpad-agents",
+  "logo": "assets/logo.png"
+}
